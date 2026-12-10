@@ -379,3 +379,420 @@ main {
     flex-direction: column;
   }
 }
+
+.camera-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.camera-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.camera-panel-header h3 {
+  margin: 5px 0 0;
+}
+
+
+
+.camera-vision-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #080e1b;
+}
+
+.camera-vision-container video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-vision-container canvas.hand-landmark-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+
+/* ==================================
+   DAY 3 - VIRTUAL MOUSE CONTROLS
+================================== */
+
+.playground-area {
+  position: relative;
+  overflow: hidden;
+  min-height: 330px;
+  touch-action: none;
+}
+
+.playground-welcome {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: 90%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.playground-welcome h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.playground-welcome p {
+  color: #8ca2bd;
+  font-size: 12px;
+}
+
+.playground-controls {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 95%;
+  z-index: 2;
+}
+
+.playground-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid #354c68;
+  border-radius: 8px;
+  background: #192b43;
+  color: #e5efff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.playground-button:hover,
+.playground-button.selected {
+  border-color: #55d6ff;
+  background: #203b59;
+}
+
+.selection-message {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #38d9a9;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.air-cursor {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-20%, -10%);
+  color: #55e1ff;
+  filter: drop-shadow(0 0 7px rgba(85, 225, 255, 0.8));
+  pointer-events: none;
+  transition: left 45ms linear, top 45ms linear;
+}
+
+.air-cursor.pinching {
+  color: #ffcc4d;
+  filter: drop-shadow(0 0 9px rgba(255, 204, 77, 0.9));
+}
+
+.air-drag-object {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid #3c799d;
+  border-radius: 9px;
+  background: #102d42;
+  color: #6cddff;
+  font-size: 10px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.air-drag-object.dragging {
+  border-color: #ffcc4d;
+  color: #ffcc4d;
+  background: #40351e;
+  box-shadow: 0 0 16px rgba(255, 204, 77, 0.3);
+}
+
+.pinch-indicator {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 12;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #51401d;
+  color: #ffda79;
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.playground-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  color: #8196b2;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .playground-area {
+    min-height: 300px;
+  }
+
+  .playground-controls {
+    gap: 5px;
+  }
+
+  .playground-button {
+    padding: 8px;
+    font-size: 10px;
+  }
+}
+
+
+
+/* ==================================
+   DAY 4 - AIR DRAWING STUDIO
+================================== */
+
+.air-mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.air-mode-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #30425b;
+  border-radius: 8px;
+  background: #111b2b;
+  color: #9db1cc;
+  font-size: 11px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.air-mode-tabs button.active,
+.air-mode-tabs button:hover {
+  background: #17344b;
+  border-color: #38d9ff;
+  color: #55dcff;
+}
+
+.drawing-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #26374f;
+  border-radius: 9px;
+  background: #111b2b;
+}
+
+.drawing-colors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.color-swatch.active {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.brush-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #9db1cc;
+  font-size: 10px;
+}
+
+.brush-controls input {
+  width: 100px;
+  accent-color: #38d9ff;
+  cursor: pointer;
+}
+
+.drawing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tool-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid #30425b;
+  border-radius: 7px;
+  background: #1a2a40;
+  color: #dbeaff;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.tool-button:hover,
+.tool-button.active {
+  border-color: #38d9ff;
+  color: #55dcff;
+}
+
+.tool-button.save {
+  background: #123c38;
+  border-color: #267e68;
+  color: #70e7bd;
+}
+
+.drawing-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid #263c57;
+  border-radius: 10px;
+  background-color: #081321;
+  background-image: radial-gradient(
+    #263b55 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+.air-drawing-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.drawing-instructions {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  color: #55dfff;
+  pointer-events: none;
+}
+
+.drawing-instructions h3 {
+  margin: 0;
+  color: #e8f2ff;
+  font-size: 17px;
+}
+
+.drawing-instructions p {
+  margin: 0;
+  color: #8299b6;
+  font-size: 11px;
+}
+
+.drawing-cursor {
+  position: absolute;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #55dfff;
+  border-radius: 50%;
+  background: rgba(85, 223, 255, 0.2);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.drawing-cursor.active {
+  border-color: #ffcc4d;
+  background: rgba(255, 204, 77, 0.35);
+  box-shadow: 0 0 12px #ffcc4d;
+}
+
+.drawing-live-status {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  right: 10px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #15283a;
+  color: #73d9ff;
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.drawing-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  color: #8196b2;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .drawing-canvas-container {
+    height: 280px;
+  }
+
+  .drawing-toolbar {
+    align-items: flex-start;
+  }
+}

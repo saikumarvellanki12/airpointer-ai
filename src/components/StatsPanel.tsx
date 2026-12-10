@@ -3,21 +3,49 @@ import {
   Hand,
   MousePointer2,
   Fingerprint,
-  Activity
-} from 'lucide-react'
+  Activity,
+} from "lucide-react";
 
-const stats = [
-  { label: 'Detected Hands', value: '0', icon: Hand },
-  { label: 'Cursor Position', value: 'Inactive', icon: MousePointer2 },
-  { label: 'Gesture', value: 'Waiting', icon: Fingerprint },
-  { label: 'Tracking FPS', value: '0 FPS', icon: Activity }
-]
+import type { TrackingStats } from "./HandTracker";
 
-export default function StatsPanel() {
+type Props = {
+  tracking: TrackingStats;
+};
+
+export default function StatsPanel({ tracking }: Props) {
+  const cursorPosition = tracking.cursor
+    ? `${Math.round(tracking.cursor.x * 100)}%, ${Math.round(
+        tracking.cursor.y * 100
+      )}%`
+    : "Inactive";
+
+  const stats = [
+    {
+      label: "Detected Hands",
+      value: String(tracking.hands),
+      icon: Hand,
+    },
+    {
+      label: "Cursor Position",
+      value: cursorPosition,
+      icon: MousePointer2,
+    },
+    {
+      label: "Gesture",
+      value: tracking.gesture,
+      icon: Fingerprint,
+    },
+    {
+      label: "Tracking FPS",
+      value: `${tracking.fps} FPS`,
+      icon: Activity,
+    },
+  ];
+
   return (
     <section className="stats-grid">
       {stats.map((item) => {
-        const Icon = item.icon
+        const Icon = item.icon;
 
         return (
           <div className="stat-card" key={item.label}>
@@ -28,8 +56,8 @@ export default function StatsPanel() {
             <span>{item.label}</span>
             <strong>{item.value}</strong>
           </div>
-        )
+        );
       })}
     </section>
-  )
+  );
 }
